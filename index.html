@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planeta Geo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;900&family=Roboto+Mono:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+         
+
+        :root {
+            --amarelo: #ffff00;
+            --amarelo-neon: #ffea00;
+            --preto: #0a0a0a;
+            --cinza: #1a1a1a;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: var(--preto);
+            color: var(--amarelo);
+            font-family: 'Roboto Mono', monospace;
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+        header {
+            background: linear-gradient(180deg, rgba(255,255,0,0.1), transparent);
+            padding: 2rem 5%;
+            text-align: center;
+            border-bottom: 2px solid var(--amarelo);
+            position: relative;
+            overflow: hidden;
+        }
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255,255,0,0.03) 10px, rgba(255,255,0,0.03) 20px);
+            animation: scan 8s linear infinite;
+        }
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 4.5rem;
+            text-shadow: 0 0 20px var(--amarelo);
+            animation: pulse 2s infinite;
+        }
+        .subtitle { font-size: 1.4rem; margin-top: 10px; opacity: 0.9; }
+        main { padding: 40px 5%; max-width: 1200px; margin: 0 auto; }
+
+
+        /* TELA DE ESCOLHA DE TEMA */
+        #escolha-tema {
+            text-align: center;
+            padding: 60px 20px;
+        }
+        .temas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        .tema-card {
+            background: var(--cinza);
+            border: 2px solid var(--amarelo);
+            border-radius: 15px;
+            padding: 30px;
+            cursor: pointer;
+            transition: all 0.4s;
+            box-shadow: 0 0 20px rgba(255,255,0,0.2);
+        }
+        .tema-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 0 40px var(--amarelo);
+            background: rgba(255,255,0,0.1);
+        }
+        .tema-card h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+
+        /* CONTEÚDO + EXERCÍCIOS */
+        #conteudo-tema, #quiz-final { display: none; }
+        #conteudo-tema {
+            background: var(--cinza);
+            padding: 50px;
+            border-radius: 15px;
+            border: 2px solid var(--amarelo);
+            box-shadow: 0 0 40px rgba(255,255,0,0.3);
+        }
+        details { margin: 25px 0; background: rgba(255,255,0,0.08); padding: 20px; border-radius: 10px; border-left: 6px solid var(--amarelo); }
+        summary { font-weight: 700; font-size: 1.4rem; cursor: pointer; color: var(--amarelo-neon); }
+
+
+        .exercicio { background: rgba(255,255,0,0.05); padding: 25px; border-radius: 10px; margin: 30px 0; border-left: 5px solid var(--amarelo); }
+        .alternativas label { display: block; padding: 12px; margin: 10px 0; background: rgba(255,255,0,0.1); border-radius: 8px; cursor: pointer; transition: all 0.3s; }
+        .alternativas label:hover { background: rgba(255,255,0,0.2); border-color: var(--amarelo); }
+        .correto { background: rgba(0,255,0,0.4) !important; border-color: #00ff00 !important; }
+        .errado { background: rgba(255,0,0,0.4) !important; border-color: #ff0000 !important; }
+
+
+        button {
+            background: transparent;
+            border: 2px solid var(--amarelo);
+            color: var(--amarelo);
+            padding: 12px 30px;
+            font-family: 'Orbitron', sans-serif;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.4s;
+            margin: 20px auto;
+            display: block;
+            font-size: 1.1rem;
+        }
+        button:hover {
+            background: var(--amarelo);
+            color: black;
+            box-shadow: 0 0 30px var(--amarelo);
+        }
+        .btn-grande {
+            background: var(--amarelo);
+            color: black;
+            font-size: 1.6rem;
+            padding: 20px 50px;
+            animation: pulse 2s infinite;
+        }
+        #resultado-tema, #resultado-final { text-align: center; font-size: 2rem; margin-top: 40px; padding: 30px; border: 3px dashed var(--amarelo); display: none; }
+
+
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.8; } }
+        @keyframes scan { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Planeta Geo</h1>
+        <p class="subtitle">Quizes de Geografia do Brasil e do Mundo • Conheça o Mundo de outra forma...</p>
+    </header>
+
+
+    <main>
+        <!-- TELA INICIAL - ESCOLHA DO TEMA -->
+        <section id="escolha-tema">
+             
+            <h2 style="font-size:3.5rem; margin-bottom:30px;">ESCOLHA SEU MÓDULO DE TREINAMENTO</h2>
+            <div class="temas-grid">
+                <div class="tema-card" onclick="carregarTema('relevo')">
+                    <h3>RELEVO DO BRASIL</h3>
+                    <p>Planaltos, planícies, depressões, ponto mais alto, Pantanal...</p>
+                </div>
+                <div class="tema-card" onclick="carregarTema('clima')">
+                    <h3>CLIMAS DO BRASIL</h3>
+                    <p>Tipos de clima, semiárido, cidade mais seca...</p>
+                </div>
+                <div class="tema-card" onclick="carregarTema('hidrografia')">
+                    <h3>HIDROGRAFIA</h3>
+                    <p>Rios, bacias, Amazonas, volume de água...</p>
+                </div>
+                 <div class="tema-card" onclick="carregarTema('Creditos')">
+                     <h3>COPYRIGHT</h3>
+                <p><a href="./Creditos.html">Créditos & Direitos Autorais</a></p>
+                </div>
+                <div class="tema-card" onclick="carregarTema('geral')">
+                    <h3>GEOGRAFIA GERAL</h3>
+                    <p>Capitais, fusos, desertos, países sem litoral...</p>
+                </div>
+            </div>
+
+            <div style="margin-top:80px;">
+                <button class="btn-grande" onclick="document.getElementById('quiz-final').style.display='block'; document.getElementById('escolha-tema').style.display='none';">
+                    IR DIRETO PARA O QUIZ FINAL MEGA
+                </button>
+            </div>
+        </section>
+
+
+        <!-- CONTEÚDO DO TEMA SELECIONADO -->
+        <section id="conteudo-tema">
+            <h2 id="titulo-tema" style="text-align:center; font-size:3.5rem;"></h2>
+            <div id="teoria-tema"></div>
+            <div id="exercicios-tema"></div>
+            <div id="mini-quiz"></div>
+            <div id="resultado-tema"></div>
+
+
+            <div style="text-align:center; margin-top:50px;">
+                <button onclick="voltarInicio()">VOLTAR E ESCOLHER OUTRO TEMA</button>
+            </div>
+        </section>
+
+
+        <!-- QUIZ FINAL MEGA (todas as matérias) -->
+        <section id="quiz-final">
+            <h2 style="text-align:center; font-size:3.5rem;">QUIZ FINAL • NÍVEL 3000</h2>
+            <p style="text-align:center; font-size:1.4rem;">Agora é tudo ou nada! 10 perguntas de todos os temas.</p>
+            <div id="perguntas-finais"></div>
+            <button onclick="corrigirQuizFinal()" style="font-size:1.4rem; padding:15px 40px;">FINALIZAR MISSÃO</button>
+            <div id="resultado-final"></div>
+            <div style="text-align:center; margin-top:40px;">
+                <button onclick="location.reload()">REINICIAR TREINAMENTO</button>
+            </div>
+        </section>
+    </main>
+
+
+    <script>
+        const temas = {
+            relevo: {
+                titulo: "RELEVO DO BRASIL",
+                teoria: `
+                    <details open><summary>Formas de relevo do Brasil</summary>
+                        <p>• Planaltos → 65% do território</p>
+                        <p>• Planícies → 25%</p>
+                        <p>• Depressões → resto</p>
+                    </details>
+                    <details open><summary>Ponto mais alto</summary>
+                        <p><strong>Pico da Neblina</strong> – 2.995 metros (Amazonas)</p>
+                    </details>
+                    <details open><summary>Pantanal</summary>
+                        <p>Maior planície alagável do planeta. Localização principal: Mato Grosso e Mato Grosso do Sul.</p>
+                    </details>
+                `,
+                exercicios: [
+                    {p: "Qual é o ponto mais alto do Brasil?", a: ["Pico do Itatiaia", "Pico da Neblina (2.995 m)", "Pico da Bandeira"], r: 1},
+                    {p: "A Planície do Pantanal está localizada principalmente em quais estados?", a: ["Amazonas", "Mato Grosso e Mato Grosso do Sul", "Goiás"], r: 1}
+                ],
+                quiz: [
+                    {p: "Qual a altitude do Pico da Neblina?", a: ["2.876 m", "2.995 m", "3.014 m"], r: 1},
+                    {p: "Qual forma de relevo ocupa cerca de 65% do Brasil?", a: ["Planícies", "Planaltos", "Depressões"], r: 1}
+                ]
+            },
+            clima: {
+                titulo: "CLIMAS DO BRASIL",
+                teoria: `
+                    <details open><summary>Principais climas</summary>
+                        <p>Equatorial, Tropical, Tropical de Altitude, Semiárido, Subtropical, Tropical Atlântico.</p>
+                    </details>
+                    <details open><summary>Cidade mais seca do Brasil</summary>
+                        <p><strong>Cabrobó (PE)</strong> – média de apenas ~300 mm/ano.</p>
+                    </details>
+                `,
+                exercicios: [
+                    {p: "Qual cidade brasileira tem o clima mais seco do país?", a: ["Cabrobó (PE)", "Fortaleza (CE)", "São Paulo (SP)"], r: 0}
+                ],
+                quiz: [
+                    {p: "Qual bioma está associado ao clima semiárido?", a: ["Mata Atlântica", "Caatinga", "Cerrado"], r: 1},
+                    {p: "Qual é o clima predominante no Brasil?", a: ["Equatorial", "Tropical", "Subtropical"], r: 1}
+                ]
+            },
+            hidrografia: {
+                titulo: "HIDROGRAFIA BRASILEIRA",
+                teoria: `
+                    <details open><summary>Rio Amazonas</summary>
+                        <p>Maior rio em volume de água do mundo e o mais extenso da América do Sul (6.992 km).</p>
+                    </details>
+                    <details open><summary>Bacia Amazônica</summary>
+                        <p>Maior bacia hidrográfica do planeta (7,05 milhões de km²).</p>
+                    </details>
+                `,
+                exercicios: [
+                    {p: "Qual é o rio mais extenso da América do Sul?", a: ["Rio Paraná", "Rio Amazonas (6.992 km)", "Rio São Francisco"], r: 1}
+                ],
+                quiz: [
+                    {p: "Qual a maior bacia hidrográfica do mundo?", a: ["Bacia do Congo", "Bacia Amazônica", "Bacia do Mississippi"], r: 1},
+                    {p: "O Rio Amazonas é o maior em:", a: ["Comprimento total", "Volume de água", "Largura"], r: 1}
+                ]
+            },
+            geral: {
+                titulo: "GEOGRAFIA GERAL & CURIOSIDADES",
+                teoria: `
+                    <details open><summary>Curiosidades importantes</summary>
+                        <ul style="list-style:none;">
+                            <li>▸ Capital do Tocantins → <strong>Palmas</strong></li>
+                            <li>▸ Países sem saída para o mar (Am. do Sul) → Bolívia e Paraguai</li>
+                            <li>▸ Estado com mais municípios → Minas Gerais (853)</li>
+                            <li>▸ Deserto mais seco do planeta → Atacama (Chile)</li>
+                            <li>▸ País com mais fusos horários → Rússia (11)</li>
+                        </ul>
+                    </details>
+                `,
+                exercicios: [
+                    {p: "Qual a capital do Tocantins?", a: ["Porto Nacional", "Palmas", "Araguaína"], r: 1},
+                    {p: "Quais país da América do Sul NÃO tem saída para o mar? ", a: ["Bolívia e Paraguai", "Uruguai", "Peru"], r: 0}
+                ],
+                quiz: [
+                    {p: "Qual estado tem mais municípios?", a: ["São Paulo", "Minas Gerais", "Bahia"], r: 1},
+                    {p: "Qual o deserto mais seco do mundo?", a: ["Saara", "Atacama", "Gobi"], r: 1},
+                    {p: "Quantos fusos horários tem a Rússia?", a: ["9", "11", "12"], r: 1}
+                ]
+            }
+        };
+
+
+        function carregarTema(temaKey) {
+            const tema = temas[temaKey];
+            document.getElementById('escolha-tema').style.display = 'none';
+            const conteudo = document.getElementById('conteudo-tema');
+            conteudo.style.display = 'block';
+            document.getElementById('titulo-tema').textContent = tema.titulo;
+            document.getElementById('teoria-tema').innerHTML = tema.teoria;
+
+
+            // Exercícios
+            let htmlEx = "<h3 style='margin:40px 0 20px; text-align:center;'>EXERCÍCIOS PRÁTICOS</h3>";
+            tema.exercicios.forEach((ex, i) => {
+                htmlEx += `
+                    <div class="exercicio">
+                        <p><strong>${i+1}.</strong> ${ex.p}</p>
+                        <div class="alternativas">
+                            ${ex.a.map((alt, idx) => `
+                                <label><input type="radio" name="ex${i}" value="${idx}"> ${alt}</label>
+                            `).join('')}
+                        </div>
+                        <button onclick="corrigirUnico('ex${i}', ${ex.r})">Verificar</button>
+                    </div>`;
+            });
+            document.getElementById('exercicios-tema').innerHTML = htmlEx;
+
+
+            // Mini Quiz do tema
+            let htmlQuiz = "<h3 style='margin:50px 0 20px; text-align:center; color:#0f0;'>MINI QUIZ • ${tema.titulo}</h3><p style='text-align:center;'>Responda e veja seu nível neste módulo!</p>";
+            tema.quiz.forEach((q, i) => {
+                htmlQuiz += `
+                    <div class="exercicio">
+                        <p><strong>${i+1}.</strong> ${q.p}</p>
+                        <div class="alternativas">
+                            ${q.a.map((alt, idx) => `
+                                <label><input type="radio" name="qz${i}" value="${idx}"> ${alt}</label>
+                            `).join('')}
+                        </div>
+                    </div>`;
+            });
+            htmlQuiz += `<button onclick="corrigirMiniQuiz(${tema.quiz.length})" style="font-size:1.3rem;">VER MEU DESEMPENHO</button>
+                          <div id="resultado-tema"></div>`;
+            document.getElementById('mini-quiz').innerHTML = htmlQuiz;
+
+
+            window.scrollTo(0, 0);
+        }
+
+
+        function corrigirUnico(nome, correta) {
+            const radios = document.querySelectorAll(`input[name="${nome}"]`);
+            radios.forEach(r => {
+                const label = r.parentElement;
+                label.classList.remove('correto', 'errado');
+                if (r.checked) {
+                    r.value == correta ? label.classList.add('correto') : label.classList.add('errado');
+                }
+            });
+        }
+
+
+        function corrigirMiniQuiz(total) {
+            let acertos = 0;
+            temas[Object.keys(temas).find(k => temas[k].titulo === document.getElementById('titulo-tema').textContent)].quiz.forEach((q, i) => {
+                const sel = document.querySelector(`input[name="qz${i}"]:checked`);
+                document.querySelectorAll(`input[name="qz${i}"]`).forEach(r => {
+                    const label = r.parentElement;
+                    if (parseInt(r.value) === q.r) label.classList.add('correto');
+                    else if (r.checked) label.classList.add('errado');
+                });
+                if (sel && parseInt(sel.value) === q.r) acertos++;
+            });
+            const res = document.getElementById('resultado-tema');
+            res.style.display = 'block';
+            res.innerHTML = `<h2>Você acertou ${acertos} de ${total}!</h2>
+                             <p style="font-size:2.5rem; margin-top:20px;">
+                                 ${acertos === total ? 'PERFEITO RANK !' : acertos >= total*0.7 ? 'MESTRE!' : 'TREINE MAIS!'}
+                             </p>`;
+        }
+
+
+        function voltarInicio() {
+            document.getElementById('conteudo-tema').style.display = 'none';
+            document.getElementById('escolha-tema').style.display = 'block';
+            document.getElementById('quiz-final').style.display = 'none';
+        }
+
+
+        // QUIZ FINAL MEGA (10 perguntas mistas)
+        const quizFinalPerguntas = [
+            {p: "Ponto mais alto do Brasil?", a: ["Pico da Neblina", "Pico do Itatiaia", "Pico da Bandeira"], r: 0},
+            {p: "Cidade mais seca do Brasil?", a: ["Petrolina", "Cabrobó (PE)", "Juazeiro"], r: 1},
+            {p: "Rio mais extenso da América do Sul?", a: ["Paraná", "Amazonas", "Orinoco"], r: 1},
+            {p: "Capital do Tocantins?", a: ["Gurupi", "Palmas", "Porto Nacional"], r: 1},
+            {p: "Países sem litoral na América do Sul?", a: ["Bolívia e Paraguai", "Uruguai", "Equador"], r: 0},
+            {p: "Deserto mais seco do mundo?", a: ["Saara", "Atacama", "Kalahari"], r: 1},
+            {p: "Maior bacia hidrográfica?", a: ["Mississippi", "Amazonas", "Congo"], r: 1},
+            {p: "Estado com mais municípios?", a: ["São Paulo", "Minas Gerais", "Bahia"], r: 1},
+            {p: "País com mais fusos horários?", a: ["EUA", "Rússia", "China"], r: 1},
+            {p: "Planície do Pantanal fica principalmente em:", a: ["Amazonas", "MT e MS", "Goiás"], r: 1}
+        ];
+
+
+        window.onload = () => {
+            let html = "";
+            quizFinalPerguntas.forEach((q, i) => {
+                html += `
+                    <div class="exercicio">
+                        <p><strong>${i+1}.</strong> ${q.p}</p>
+                        <div class="alternativas">
+                            ${q.a.map((alt, idx) => `<label><input type="radio" name="final${i}" value="${idx}"> ${alt}</label>`).join('')}
+                        </div>
+                    </div>`;
+            });
+            document.getElementById('perguntas-finais').innerHTML = html;
+        };
+
+
+        function corrigirQuizFinal() {
+            let acertos = 0;
+            quizFinalPerguntas.forEach((q, i) => {
+                const sel = document.querySelector(`input[name="final${i}"]:checked`);
+                document.querySelectorAll(`input[name="final${i}"]`).forEach(r => {
+                    const label = r.parentElement;
+                    if (parseInt(r.value) === q.r) label.classList.add('correto');
+                    else if (r.checked) label.classList.add('errado');
+                });
+                if (sel && parseInt(sel.value) === q.r) acertos++;
+            });
+            const res = document.getElementById('resultado-final');
+            res.style.display = 'block';
+            res.innerHTML = `
+                <h2>RESULTADO FINAL • NÍVEL 3000</h2>
+                <p>Você acertou <strong>${acertos} de 10</strong> questões!</p>
+                <p style="font-size:3.5rem; margin:30px 0;">
+                    ${acertos >= 9 ? 'Parabéns, agora você é um Geo Master!!!' : acertos >= 7 ? 'A-RANK!' : acertos >= 5 ? 'BOM TRABALHO!' : 'VOLTE E ESTUDE, ISSO IRÁ MELHORAR SEU DESEMPENHO!'}
+                </p>
+            `;
+        }
+    </script>
+    <footer>
+        <p>© 2025 Bohêmia - Todos os direitos reservados</p>
+    </footer>
+</body>
+</html>
+

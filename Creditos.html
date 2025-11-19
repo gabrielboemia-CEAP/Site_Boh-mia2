@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Créditos & Direitos Autorais</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap'); /* Fonte futurista */
+
+        /* --- NOVAS CORES: ROXO ESCURO & VERDE NEON --- */
+
+        body {
+            font-family: 'Orbitron', sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            /* Fundo Roxo Escuro */
+            background: linear-gradient(135deg, #2a0a3a 0%, #0d0411 100%); 
+            color: #d0e0d0; /* Texto claro esverdeado */
+            line-height: 1.6;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Efeito de fundo abstrato com cores roxas e verdes */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(circle at center, rgba(173, 216, 230, 0.1) 0%, transparent 70%),
+                              /* Alterando o padrão para ser mais verde/roxo */
+                              linear-gradient(rgba(50, 20, 70, 0.4), rgba(20, 50, 20, 0.4));
+            background-size: cover;
+            opacity: 0.3;
+            z-index: -1;
+            animation: backgroundShift 20s infinite alternate;
+        }
+
+        @keyframes backgroundShift {
+            0% {
+                background-position: 0% 0%;
+            }
+            100% {
+                background-position: 100% 100%;
+            }
+        }
+
+
+        .container {
+            /* Fundo semi-transparente para o container (Roxo bem escuro) */
+            background-color: rgba(20, 10, 30, 0.95); 
+            padding: 50px;
+            border-radius: 15px;
+            /* Sombra neon Verde */
+            box-shadow: 0 0 40px rgba(50, 255, 50, 0.5); 
+            text-align: center;
+            max-width: 600px;
+            margin: 20px;
+            /* Borda neon Verde */
+            border: 3px solid #32ff32; 
+            position: relative;
+            animation: fadeIn 1.2s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        
+        /* Adição de um pequeno efeito de linha digital na parte superior */
+        .container::before {
+            content: ">>> ACCESS GRANTED <<<";
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #32ff32; /* Verde Neon */
+            font-size: 0.7em;
+            letter-spacing: 2px;
+            background: #2a0a3a;
+            padding: 3px 10px;
+            border-radius: 5px;
+            box-shadow: 0 0 10px #32ff32;
+        }
+
+        h1 {
+            /* Verde Neon para o título */
+            color: #32ff32; 
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: 5px; /* Mais espaçamento para um visual técnico */
+            /* Sombra de texto neon Verde */
+            text-shadow: 0 0 15px rgba(50, 255, 50, 0.8); 
+            font-size: 3em; /* Título maior */
+            border-bottom: 1px solid rgba(50, 255, 50, 0.3);
+            padding-bottom: 15px;
+        }
+
+        p {
+            font-size: 1.2em;
+            margin-bottom: 25px;
+            /* Cor de texto principal (um cinza esverdeado) */
+            color: #aaffaa; 
+        }
+
+        /* Destaque para os nomes */
+        p:first-of-type {
+            /* Amarelo Neon para destaque */
+            color: #ffff00; 
+            font-weight: bold;
+            /* Sombra neon Amarela */
+            text-shadow: 0 0 10px rgba(255, 255, 0, 0.8); 
+            font-size: 1.5em; /* Nomes em destaque */
+            margin-top: 40px;
+        }
+
+        /* Estilo para o Copyright */
+        p:last-of-type {
+            font-size: 0.9em;
+            /* Roxo claro sutil */
+            color: #b088cc; 
+            margin-top: 50px;
+            letter-spacing: 1px;
+            opacity: 0.7;
+        }
+
+        /* Efeito de hover nos nomes para interação */
+        p span {
+            transition: all 0.3s ease;
+            display: inline-block; /* Permite melhor aplicação do scale */
+        }
+
+        p span:hover {
+            color: #32ff32; /* Verde Neon no hover */
+            text-shadow: 0 0 15px rgba(50, 255, 50, 1);
+            cursor: crosshair; /* Cursor de "hacker" */
+            transform: scale(1.1); /* Zoom leve no nome */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Créditos do Projeto</h1>
+        <p>Este portal foi construído por <span style="color: #ffff00;">Gabriel Boemia</span> & <span style="color: #ffff00;">Moisés Vinicius</span>.</p>
+        <p>&copy; 2025 Bohêmia Systems - Todos os Direitos Reservados</p>
+    </div>
+
+</body>
+</html>
